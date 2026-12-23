@@ -30,6 +30,8 @@ python -m http.server 8000 --directory exam_set/shell
 
 ## 一次性部署（HTTPS）
 
+**当前已部署地址**：<https://hjr20060905.github.io/exam-shell/> （公开仓库 <https://github.com/hjr20060905/exam-shell>，只含本目录壳文件，2026-12-23 部署）。已用 `python exam_set/shell_smoke_test.py --base-url https://hjr20060905.github.io/exam-shell/` 在真实 HTTPS 地址上跑通 44/44 项检查（含 Service Worker、断网可用）。
+
 需要 HTTPS 静态托管（Service Worker 的硬性要求）。壳是纯静态目录，**把 `exam_set/shell/` 里的全部文件放到站点根目录或任意子路径都可以**（所有路径都是相对的）。
 
 - **GitHub Pages（最顺手）**：新建一个**只放壳文件**的公开仓库（例如 `exam-shell`），把 `exam_set/shell/` 里的内容推到仓库根，仓库 Settings → Pages → Source 选 `main / (root)`。地址形如 `https://<用户名>.github.io/exam-shell/`。⚠️ 不要公开整个 Obsidian 库，里面是私人笔记。
@@ -61,6 +63,9 @@ python -m http.server 8000 --directory exam_set/shell
 ```bash
 # 通用冒烟测试（Android 视口 390×844，真实 Service Worker）：
 python exam_set/shell_smoke_test.py --shots "C:/临时目录/shots"
+
+# 直接测已部署的 HTTPS 地址（不再本地起服务）：
+python exam_set/shell_smoke_test.py --base-url https://hjr20060905.github.io/exam-shell/
 ```
 
 覆盖：manifest/图标、空首页、导入 Java 题包（标题/题型统计/元数据/缓存）、打开题包（返回栏 / 数据完整）、答一题后返回看进度、**断网刷新与断网打开题包**、重新导入更新（进度保留）、无效文件报错、两段确认移除（进度保留）、重新导入恢复进度、无 console 报错、无外部请求。换别的题包用 `--set-html` 指定。

@@ -10,7 +10,7 @@
  */
 'use strict';
 
-var SHELL_VERSION = 'v1';
+var SHELL_VERSION = 'v2';
 var SHELL_PREFIX = 'exam-shell-shell-';
 var SHELL_CACHE = SHELL_PREFIX + SHELL_VERSION;
 var SETS_CACHE = 'exam-sets-v1';
